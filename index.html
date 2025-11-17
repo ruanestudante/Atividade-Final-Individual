@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Configurações básicas da página -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfólio Interativo</title>
+
+    <!-- Arquivo de estilos -->
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <!-- Cabeçalho do site -->
+    <header>
+        <h1>Portfólio Interativo</h1>
+    </header>
+
+    <!-- Menu de navegação com botões -->
+    <nav>
+        <!-- Cada botão chama uma função do arquivo actions.js -->
+        <button onclick="mostrarPagina('home')">Home</button>
+        <button onclick="mostrarPagina('sobre')">Sobre</button>
+        <button onclick="mostrarPagina('projetos')">Projetos</button>
+        <button onclick="abrirCurriculo()">Currículo</button>
+    </nav>
+
+    <!-- Área principal onde as páginas aparecem -->
+    <main>
+
+        <!-- Seção inicial -->
+        <section id="home">
+            <h2>Bem-vindo ao meu Portfólio</h2>
+            <p>Explore meu trabalho dividido nas seguintes áreas do conhecimento:</p>
+
+            <ul>
+                <li>Linguagens</li>
+                <li>Ciências Humanas (CH)</li>
+                <li>Matemática</li>
+                <li>FTP - Informática</li>
+            </ul>
+        </section>
+
+        <!-- Seção "Sobre" (começa escondida) -->
+        <section id="sobre" class="hidden">
+            <h2>Sobre Mim</h2>
+            <p>Sou Ruan Cabral, um estudante de ensino médio dedicado que desenvolve projetos nas áreas de Linguagens, Ciências Humanas, Matemática e de Informática.</p>
+        </section>
+
+        <!-- Seção dos Projetos (também escondida no começo) -->
+        <section id="projetos" class="hidden">
+            <h2>Projetos por Área do Conhecimento</h2>
+
+            <!-- Cada article representa uma área -->
+            <article class="area-projeto">
+                <h3>Linguagens</h3>
+                <!-- Imagem abre outra página -->
+                <img src="images/linguagens.png"
+                     alt="Área Linguagens"
+                     onclick="window.open('linguagens.html', '_blank')" />
+            </article>
+
+            <article class="area-projeto">
+                <h3>Ciências Humanas (CH)</h3>
+                <img src="images/ch.png"
+                     alt="Área Ciências Humanas"
+                     onclick="window.open('ch.html', '_blank')" />
+            </article>
+
+            <article class="area-projeto">
+                <h3>Matemática</h3>
+                <img src="images/matematica.png"
+                     alt="Área Matemática"
+                     onclick="window.open('matematica.html', '_blank')" />
+            </article>
+
+            <article class="area-projeto">
+                <h3>Informática</h3>
+                <img src="images/ftp.png"
+                     alt="Área Informática"
+                     onclick="window.open('ftp.html', '_blank')" />
+            </article>
+        </section>
+    </main>
+
+    <!-- Rodapé com logo -->
+    <footer>
+        <img src="images/senac.png" alt="Senac Logo" height="30" />
+    </footer>
+
+    <!-- Arquivo JavaScript -->
+    <script src="actions.js"></script>
+</body>
+</html>

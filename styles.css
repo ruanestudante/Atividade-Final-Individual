@@ -1,0 +1,95 @@
+/* Estilos gerais do site */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f4f4f4; /* cinza claro */
+}
+
+/* Cabeçalho azul */
+header {
+    background: #005a9c;
+    color: white;
+    padding: 1rem 2rem;
+    text-align: center;
+}
+
+/* Barra de navegação */
+nav {
+    background: #013a6b;
+    padding: 0.5rem;
+    text-align: center;
+}
+
+nav button {
+    background: #005a9c;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    margin: 0 5px;
+    cursor: pointer; /* mãozinha ao passar o mouse */
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s ease; /* animação suave */
+}
+
+nav button:hover {
+    background: #013a6b; /* escurece ao passar o mouse */
+}
+
+/* Área onde as páginas aparecem */
+main {
+    padding: 1rem 2rem;
+    max-width: 900px; /* limita largura */
+    margin: auto;
+    background: white;
+    min-height: 70vh; /* altura mínima */
+    box-shadow: 0 0 10px #ccc;
+}
+
+/* Classe usada para esconder seções */
+.hidden {
+    display: none;
+}
+
+/* Títulos do site */
+h1, h2 {
+    color: #005a9c;
+    text-align: center;
+}
+
+/* Área dos projetos */
+.area-projeto {
+    margin-bottom: 2rem;
+}
+
+/* Imagens dos projetos */
+.area-projeto img {
+    cursor: pointer;
+    width: 100%;
+    border-radius: 6px;
+    transition: transform 0.3s ease;
+}
+
+/* Aumenta a imagem ao passar o mouse */
+.area-projeto img:hover {
+    transform: scale(1.05);
+}
+
+/* Texto embaixo das imagens */
+.titulo-imagem {
+    text-align: center;
+    font-weight: bold;
+    margin-top: 5px;
+    color: #005a9c;
+    font-size: 1.1rem;
+}
+
+/* Rodapé colorido */
+footer {
+    background: linear-gradient(90deg, red, #4b55c5);
+    text-align: right;
+    padding: 0.5rem 1rem;
+    color: white;
+    font-size: 0.9rem;
+}

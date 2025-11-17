@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Currículo Web Interativo</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f3f3f3;
+        }
+
+        header {
+            background-color: #004aad;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        main {
+            background-color: white;
+            width: 80%;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #004aad;
+            border-bottom: 2px solid #004aad;
+            padding-bottom: 5px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        button {
+            background-color: #004aad;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #003580;
+        }
+
+        #preview {
+            margin-top: 40px;
+            padding: 20px;
+            border: 2px dashed #004aad;
+            border-radius: 10px;
+            background-color: #fafafa;
+        }
+
+        @media print {
+            form, #btnGerar, #btnSalvar, #btnVoltar {
+                display: none;
+            }
+            #preview {
+                border: none;
+                background: white;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Gerador de Currículo Web</h1>
+        <p>Preencha os campos abaixo para criar seu currículo e salvá-lo em PDF</p>
+    </header>
+
+    <main>
+        <form id="formCurriculo">
+            <h2>Informações Pessoais</h2>
+
+            <label>Nome:</label>
+            <input type="text" id="nome" placeholder="Digite seu nome completo" required>
+
+            <label>Telefone:</label>
+            <input type="text" id="telefone" placeholder="Ex: (11) 99999-9999">
+
+            <label>Email:</label>
+            <input type="email" id="email" placeholder="Ex: seuemail@email.com">
+
+            <label>LinkedIn:</label>
+            <input type="url" id="linkedin" placeholder="Ex: https://linkedin.com/in/seuperfil">
+
+            <h2>Formação Acadêmica</h2>
+            <textarea id="formacao" placeholder="Ex: Bacharelado em Sistemas de Informação - Universidade XYZ (2020 - 2024)"></textarea>
+
+            <h2>Experiência Profissional</h2>
+            <textarea id="experiencia" placeholder="Ex: Desenvolvedor Front-End - Empresa ABC (2023 - Atual)"></textarea>
+
+            <h2>Habilidades Técnicas</h2>
+            <textarea id="habilidades" placeholder="Ex: HTML, CSS, JavaScript, Git, Power BI..."></textarea>
+
+            <button type="button" id="btnGerar">Gerar Currículo</button>
+            <button type="button" id="btnSalvar">Salvar em PDF</button>
+            <button type="button" id="btnVoltar">Voltar ao Portfólio</button>
+        </form>
+
+        <div id="preview"></div>
+    </main>
+
+    <script>
+        document.getElementById("btnGerar").addEventListener("click", function() {
+            const nome = document.getElementById("nome").value;
+            const telefone = document.getElementById("telefone").value;
+            const email = document.getElementById("email").value;
+            const linkedin = document.getElementById("linkedin").value;
+            const formacao = document.getElementById("formacao").value;
+            const experiencia = document.getElementById("experiencia").value;
+            const habilidades = document.getElementById("habilidades").value;
+
+            if(!nome.trim()) {
+                alert("Por favor, preencha o nome.");
+                return;
+            }
+
+            document.getElementById("preview").innerHTML = `
+                <h2>${nome}</h2>
+                <p><strong>Telefone:</strong> ${telefone}</p>
+                <p><strong>Email:</strong> ${email}</p>
+                <p><strong>LinkedIn:</strong> <a href="${linkedin}" target="_blank">${linkedin}</a></p>
+                <h3>Formação Acadêmica</h3>
+                <p>${formacao}</p>
+                <h3>Experiência Profissional</h3>
+                <p>${experiencia}</p>
+                <h3>Habilidades Técnicas</h3>
+                <p>${habilidades}</p>
+            `;
+        });
+
+        document.getElementById("btnSalvar").addEventListener("click", function() {
+            window.print();
+        });
+
+        // Botão para Voltar ao Portfólio abrindo a index.html na mesma aba
+        document.getElementById("btnVoltar").addEventListener("click", function(){
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>
